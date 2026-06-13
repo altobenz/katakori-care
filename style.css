@@ -65,6 +65,7 @@ body {
   background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
   padding: 8px 12px; border-radius: 10px; font-size: 13px; margin-top: 12px;
 }
+.ex-note:empty { display: none; }
 
 .controls { margin-top: 16px; }
 
