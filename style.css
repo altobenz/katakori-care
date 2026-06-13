@@ -1,0 +1,77 @@
+:root {
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --fg: #1f2a37;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --accent: #ef4444;
+  --line: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#app {
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+.view.hidden { display: none; }
+
+.title { font-size: 28px; margin: 8px 0 4px; text-align: center; }
+.streak { text-align: center; font-size: 18px; color: var(--accent); font-weight: 700; margin: 4px 0 16px; }
+
+.caution {
+  background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412;
+  padding: 10px 12px; border-radius: 10px; font-size: 14px;
+}
+
+.summary { margin: 16px 0 8px; font-weight: 600; }
+
+.ex-list { padding-left: 1.2em; line-height: 1.9; }
+
+.btn {
+  display: block; width: 100%; padding: 14px;
+  font-size: 16px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--card); color: var(--fg); cursor: pointer; margin-top: 10px;
+}
+.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+.btn-ghost { color: var(--muted); }
+
+.ex-progress { text-align: center; color: var(--muted); font-weight: 600; }
+.ex-figure { display: flex; justify-content: center; color: var(--primary); margin: 8px 0; }
+.ex-name { text-align: center; font-size: 20px; margin: 4px 0; }
+.ex-how { font-size: 15px; line-height: 1.6; }
+.ex-target { text-align: center; color: var(--muted); margin: 4px 0; }
+
+.timer { text-align: center; font-size: 56px; font-variant-numeric: tabular-nums; font-weight: 700; margin: 8px 0; }
+
+.bar { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; width: 100%; background: var(--primary); transition: width 0.2s linear; }
+
+.ex-note {
+  background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+  padding: 8px 12px; border-radius: 10px; font-size: 13px; margin-top: 12px;
+}
+
+.controls { margin-top: 16px; }
+
+.done-title { text-align: center; font-size: 26px; }
+.done-msg { text-align: center; }
+
+.disclaimer {
+  max-width: 480px; margin: 0 auto; padding: 16px;
+  font-size: 12px; color: var(--muted); text-align: center; line-height: 1.6;
+}
