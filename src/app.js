@@ -137,8 +137,12 @@ function bind() {
     }
   });
 
-  $("btn-next").addEventListener("click", () => {
-    // 休憩中の「次へ」は休憩を飛ばして次種目へ
+  // 「次へ」「スキップ」は同じ動作。連打で種目が飛ばされないよう400msのガードを設ける。
+  let lastSkipMs = 0;
+  function handleSkip() {
+    const now = Date.now();
+    if (now - lastSkipMs < 400) return;
+    lastSkipMs = now;
     if (state.resting) {
       stopTimer();
       state.resting = false;
@@ -146,17 +150,9 @@ function bind() {
     } else {
       advance();
     }
-  });
-
-  $("btn-skip").addEventListener("click", () => {
-    if (state.resting) {
-      stopTimer();
-      state.resting = false;
-      startStep();
-    } else {
-      advance();
-    }
-  });
+  }
+  $("btn-next").addEventListener("click", handleSkip);
+  $("btn-skip").addEventListener("click", handleSkip);
 
   $("btn-again").addEventListener("click", beginWorkout);
   $("btn-home").addEventListener("click", () => {
