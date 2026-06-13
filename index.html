@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>かたケア｜五十肩リハビリ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- ホーム -->
+    <section id="view-home" class="view">
+      <h1 class="title">かたケア</h1>
+      <p class="streak" id="home-streak">🔥 0日連続</p>
+      <p class="caution">
+        痛みの出ない範囲で、体が温まった状態（入浴後など）で行いましょう。
+      </p>
+      <div class="summary">今日のメニュー・全<span id="ex-count">6</span>種・約6分</div>
+      <ol id="home-list" class="ex-list"></ol>
+      <button id="btn-start" class="btn btn-primary">はじめる</button>
+    </section>
+
+    <!-- 運動中 -->
+    <section id="view-exercise" class="view hidden">
+      <div class="ex-progress" id="ex-progress">①/6</div>
+      <div class="ex-figure" id="ex-figure"></div>
+      <h2 class="ex-name" id="ex-name"></h2>
+      <p class="ex-how" id="ex-how"></p>
+      <p class="ex-target" id="ex-target"></p>
+      <div class="timer" id="ex-timer">00:30</div>
+      <div class="bar"><div class="bar-fill" id="ex-bar"></div></div>
+      <p class="ex-note" id="ex-note"></p>
+      <div class="controls">
+        <button id="btn-pause" class="btn">一時停止</button>
+        <button id="btn-next" class="btn">次へ</button>
+        <button id="btn-skip" class="btn btn-ghost">スキップ</button>
+      </div>
+    </section>
+
+    <!-- 完了 -->
+    <section id="view-done" class="view hidden">
+      <h2 class="done-title">おつかれさま 🎉</h2>
+      <p class="done-msg">今日のメニュー完了！</p>
+      <p class="streak" id="done-streak">🔥 1日連続</p>
+      <button id="btn-again" class="btn">もう一周</button>
+      <button id="btn-home" class="btn btn-primary">ホームへ</button>
+    </section>
+  </main>
+
+  <footer class="disclaimer">
+    本サイトは医療行為ではありません。強い痛み・しびれ・夜間痛がある場合は
+    整形外科を受診してください。
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
