@@ -1,0 +1,7 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# node (テスト実行のみ。依存は入れない想定だが念のため)
+node_modules/
